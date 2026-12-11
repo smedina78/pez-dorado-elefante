@@ -1,13 +1,13 @@
 # --- PDE (Pez Dorado Elefante) integration ---
 # PDE is a local clone of elephant-goldfish-model. Its "goldfish" reviewers
 # need fresh-context subagents with a local model. We:
-#   1. declare an agent preset that pins the child to the local Ollama route
-#      (<local-model>) so reviewers never fall back to a paid/remote model;
+#   1. declare an agent preset that pins the child to a local model route
+#      so reviewers never fall back to a paid/remote model;
 #   2. override the base bundle's tool-subagent row to advertise that preset
 #      and enable model selection/discovery.
 #
-# The local route is the FreeLLMAPI gateway (), which proxies to Ollama
-# () where <local-model> lives. Auth is the unified key from local env file.
+# The local route is a local gateway that proxies to a local model server.
+# Auth comes from the local environment file (never commit it).
 
 - id: agent-preset-registry
   name: "@deepseek-ai/dsh-agent-preset-registry"
@@ -24,7 +24,7 @@
         description: >-
           PDE "pez dorado" reviewer: a fresh-context subagent that audits a
           design document without the parent conversation. Pinned to the local
-          Ollama route (<local-model>) so reviews stay on-device.
+          Ollama route so reviews stay on-device.
         order: 10
         plugins:
           - id: persona
