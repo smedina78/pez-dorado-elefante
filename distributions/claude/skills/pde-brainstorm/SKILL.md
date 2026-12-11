@@ -14,6 +14,7 @@ description: >-
 
 When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
+In OpenCode, first read the OpenCode integration guide (`docs/opencode.md`) and resolve `agents/`, `resources/`, and `docs/` against the installed plugin root, not the workspace checkout.
 
 ## Overview
 

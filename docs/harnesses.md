@@ -18,6 +18,7 @@ text.
 | ChatGPT | Personal testing: Plugins > Add > Upload plugin archive; see [packaging](codex.md#chatgpt). Workspace import: Admin > Plugins > Add > Import marketplace, repo URL `https://github.com/smedina78/pez-dorado-elefante`, path `.agents/plugins` |
 | omp | `omp plugin marketplace add smedina78/pez-dorado-elefante && omp plugin install pde@pde` |
 | Muse | `git clone https://github.com/smedina78/pez-dorado-elefante.git && muse plugins install ./pez-dorado-elefante --scope user && muse plugins approve pde` |
+| OpenCode (fallback) | Install the whole-plugin tree into a plugin root (copy `plugin.json`, `skills/`, `agents/`, `resources/`, `docs/`); the skills route OpenCode sessions to `docs/opencode.md`. The experimental native V1 adapter described there is not the fallback install path. |
 
 Install the whole plugin. Skill-only installers that copy `skills/` alone
 break PDE, because the skills read `agents/` and
@@ -71,6 +72,7 @@ while `agents/` contains reviewer personas. All hosts share the same `skills/`,
 | ChatGPT | `plugin.json`, `.codex-plugin/plugin.json`; `.agents/plugins/marketplace.json` for workspace import | `skills` path | Detect native tools in the current session; general-purpose agent reads the persona |
 | omp | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (Claude-compatible fallback) | `skills/` (default) | Personas from `agents/`/`.claude-plugin/agents/` register as native `task` agents |
 | Muse | `.claude-plugin/plugin.json` (Claude-compatible fallback) | `skills/` (default) | 9 adapters import as agents; tool projections unsupported |
+| OpenCode (fallback) | `plugin.json` (whole-plugin tree) | `skills/` | Not registered; general-purpose subagent reads the persona file |
 
 Persona prompts live in `agents/`, the directory Antigravity
 scans for subagents. Each persona has `name` and `description` frontmatter, so
@@ -97,6 +99,7 @@ phrase to its own tool:
 | ChatGPT | Native spawn/wait tools when exposed by the current Work session | No | Detect at runtime; direct dispatch fallback |
 | omp | `task` tool | Yes | Yes |
 | Muse | Native subagents; inspect the available schema | Named spawn rejected in 1.4.14; general-purpose fallback verified | Detect at runtime; direct dispatch fallback |
+| OpenCode | Subagent tool with a general-purpose agent; inspect the available schema | No; general-purpose fallback verified on CLI 2.5.1 | Detect at runtime; direct dispatch fallback |
 
 Where a harness has no named persona, the skill spawns a general-purpose
 subagent and tells it to read `agents/<file>.md` first. If a harness cannot
@@ -158,6 +161,7 @@ control is verified here for Codex or Antigravity.
 
 **Muse** (1.4.14) has a working installation path. `muse plugins validate` reports the plugin valid with all seven skills and all nine agent adapters supported; every agent tool projection is unsupported, so Claude tool allowlists do not restrict Muse reviewers. Install from a local path; `marketplace add` on this repository discovers zero plugins because Muse reads the Codex catalog first. End-to-end workflow fixtures passed on 2026-10-30 (brainstorm, draft, and uninterrupted review with 15 fresh-context reviewers); named `pde/pde-*` agents cannot be spawned in this runtime, so reviewers used the general-purpose fallback reading the installed persona first. See the [Muse guide](https://github.com/smedina78/pez-dorado-elefante/blob/main/docs/muse.md). No skill routes a Muse session to that guide yet ([#252](https://github.com/smedina78/pez-dorado-elefante/issues/252)), so point the session at it.
 
+**OpenCode** (CLI 2.5.1) is supported through the general-purpose fallback only. A bounded end-to-end pilot on 2026-12-11 ran brainstorm, draft, and review stages 5–9 through a whole-plugin install, with approvals simulated. Parent-turn isolation held (parent-only marker absent from all artifacts); interactive approval pauses are unverified, and reviewers are instruction-restricted only — a native enforcement probe showed a fallback subagent could overwrite a disposable fixture, so no read-only enforcement is claimed. The native OpenCode V1 adapter (`docs/opencode.md`) remains experimental and unverified and is not part of this claim. See the [harness test record](https://github.com/smedina78/pez-dorado-elefante/blob/main/TESTING.md#harness-test-record) for tested surfaces and limits.
 
 We welcome contributors who want to help verify and expand harness support.
 
