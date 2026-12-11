@@ -1,0 +1,17 @@
+# Test Plan: PDE Brainstorm Skill
+
+Frontmatter and link checks run in `pytest tests/unit` (see [TESTING.md](../../TESTING.md)).
+
+## Protocol Verification Checklist
+
+When evaluating or exploring `pde-brainstorm` interactively in chat, verify:
+
+-   **Step 1 (Open-Ended Clarification & Gate):** Drills down into half-baked concepts
+    using open-ended chat questions (without structured question tools or multiple-choice lists)
+    and enforces a user readiness checkpoint gate before subagent invocation.
+-   **Step 2 (Upstream Multi-Lens Ideation):** Evaluates feature concepts across the
+    6 specialized Pez Dorado perspective lenses (Contrarian/YAGNI, Cost/Quota Economics,
+    UX Ergonomics, Migration & Compatibility, Observability & SRE, Tech Debt & Maintenance).
+-   **Step 3 & 4 (Concepts Brief Deliverable & Handoff):** Compiles and saves the
+    synthesized `concepts_brief.md` artifact for user review and handoff to
+    `/pde-draft`.

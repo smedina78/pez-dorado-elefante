@@ -1,0 +1,13 @@
+{
+  "name": "pde",
+  "owner": {
+    "name": "smedina78"
+  },
+  "plugins": [
+    {
+      "name": "pde",
+      "source": "./",
+      "description": "Draft specs, review designs, and check implementation drift."
+    }
+  ]
+}

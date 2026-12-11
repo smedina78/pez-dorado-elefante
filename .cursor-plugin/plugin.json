@@ -1,0 +1,13 @@
+{
+  "name": "pde",
+  "version": "0.1.0",
+  "description": "Draft specs, review designs, and check implementation drift.",
+  "author": {"name": "smedina78"},
+  "homepage": "https://pde.local",
+  "repository": "https://github.com/smedina78/pez-dorado-elefante",
+  "license": "Apache-2.0",
+  "logo": ".cursor-plugin/assets/icon.svg",
+  "skills": "./skills/",
+  "agents": "./.cursor-plugin/agents/",
+  "rules": "./.cursor-plugin/rules/"
+}

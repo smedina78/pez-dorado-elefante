@@ -1,0 +1,17 @@
+{
+  "name": "pde",
+  "interface": {
+    "displayName": "Pez Dorado Elefante"
+  },
+  "plugins": [
+    {
+      "name": "pde",
+      "source": "./",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
