@@ -83,14 +83,14 @@ mobile-starlight-toc .dropdown { box-shadow:none; border-color:var(--md-sys-colo
 .sl-markdown-content a:not(.btn,.icon-btn,.list-item):hover { text-decoration-color:currentColor; }
 .sl-markdown-content pre { font-size:.875rem; }
 .sl-markdown-content table { display:block; overflow:auto; }
-.sl-markdown-content a[href='/skills/egm-brainstorm'] { --skill-icon:url('../../../skills/egm-brainstorm/assets/icon.svg'); }
-.sl-markdown-content a[href='/skills/egm-draft'] { --skill-icon:url('../../../skills/egm-draft/assets/icon.svg'); }
-.sl-markdown-content a[href='/skills/egm-review'] { --skill-icon:url('../../../skills/egm-review/assets/icon.svg'); }
-.sl-markdown-content a[href='/skills/egm-resolve'] { --skill-icon:url('../../../skills/egm-resolve/assets/icon.svg'); }
-.sl-markdown-content a[href='/skills/egm-review-loop'] { --skill-icon:url('../../../skills/egm-review-loop/assets/icon.svg'); }
-.sl-markdown-content a[href='/skills/egm-bootstrap'] { --skill-icon:url('../../../skills/egm-bootstrap/assets/icon.svg'); }
-.sl-markdown-content a[href='/skills/egm-drift-report'] { --skill-icon:url('../../../skills/egm-drift-report/assets/icon.svg'); }
-.sl-markdown-content a[href='/skills/egm-lite'] { --skill-icon:url('../../../skills/egm-lite/assets/icon.svg'); }
+.sl-markdown-content a[href='/skills/egm-brainstorm'] { --skill-icon:url('../../../skills/pde-brainstorm/assets/icon.svg'); }
+.sl-markdown-content a[href='/skills/egm-draft'] { --skill-icon:url('../../../skills/pde-draft/assets/icon.svg'); }
+.sl-markdown-content a[href='/skills/egm-review'] { --skill-icon:url('../../../skills/pde-review/assets/icon.svg'); }
+.sl-markdown-content a[href='/skills/egm-resolve'] { --skill-icon:url('../../../skills/pde-resolve/assets/icon.svg'); }
+.sl-markdown-content a[href='/skills/egm-review-loop'] { --skill-icon:url('../../../skills/pde-review-loop/assets/icon.svg'); }
+.sl-markdown-content a[href='/skills/egm-bootstrap'] { --skill-icon:url('../../../skills/pde-bootstrap/assets/icon.svg'); }
+.sl-markdown-content a[href='/skills/egm-drift-report'] { --skill-icon:url('../../../skills/pde-drift-report/assets/icon.svg'); }
+.sl-markdown-content a[href='/skills/egm-lite'] { --skill-icon:url('../assets/egm-lite-icon.svg'); }
 .sl-markdown-content li a[href^='/skills/egm-']::before { content:''; display:inline-block; width:24px; height:24px; margin-inline-end:8px; vertical-align:middle; background:var(--skill-icon) center / contain no-repeat; }
 .sl-markdown-content ul:has(>li>p>a[href^='/skills/egm-']) { list-style:none; padding:0; }
 .sl-markdown-content ul:has(>li>p>a[href^='/skills/egm-'])>li { padding:16px 0; margin:0; border-bottom:1px solid var(--md-sys-color-outline-variant); }
